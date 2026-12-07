@@ -29,8 +29,12 @@
     'gm.layout': { label: 'Changer de disposition', danger: false },
     'ask': { label: 'Question à l’assistant', danger: false },
     'status': { label: 'État du PC', danger: false },
+    'discord.recap': { label: 'Résumé Discord', danger: false },
+    'discord.calls': { label: 'Appels manqués Discord', danger: false },
+    'discord.send': { label: 'Envoyer un message Discord', danger: true },     // toujours confirmé
   };
   const MAX_TEXT = 300;
+  const MAX_MSG = 400;
 
   function normalize(input) {
     return String(input == null ? '' : input)
@@ -75,6 +79,13 @@
         if (n == null) return null;
         out.value = n; break;
       }
+      case 'discord.send': {
+        const to = typeof raw.to === 'string' ? raw.to.trim() : '';
+        if (!/^@[\p{L}\p{N}_.\-]{2,32}$/u.test(to) && !/^#[\p{L}\p{N}_\-]{1,60}$/u.test(to)) return null;   // « @pseudo » ou « #salon » : jamais un nom approximatif
+        const t = typeof raw.text === 'string' ? raw.text.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_MSG) : '';
+        if (!t) return null;
+        out.to = to; out.text = t.replace(/@(everyone|here)/gi, '@\u200b$1'); break;
+      }
       case 'ask': {
         const t = typeof raw.text === 'string' ? raw.text.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, MAX_TEXT) : '';
         if (!t) return null;
@@ -100,6 +111,7 @@
       case 'gm.waves': return act.value === 'on' ? 'Activer les vagues' : 'Désactiver les vagues';
       case 'gm.layout': return `Disposition ${act.value}`;
       case 'ask': return act.text;
+      case 'discord.send': return `Envoyer à ${act.to} : « ${act.text.length > 120 ? act.text.slice(0, 117) + '…' : act.text} »`;
       default: return ACTIONS[act.a].label;
     }
   }
@@ -130,8 +142,34 @@
     return m ? Math.min(100, Number(m[1])) : null;
   }
 
+  // « écris à @marie : je suis en retard » · « envoie un message à arobase marie que j arrive » · « écris dans #général salut »
+  const SEND_VERB = '(?:ecris|écris|ecrire|écrire|envoie|envoyer|dis|dire|dit|message|mp|texto|poste|poster)';
+  const HANDLE = '(?:@|arobase\\s+|arobaz\\s+)([\\p{L}\\p{N}_.\\-]{2,32})';
+  const SEP = '\\s*(?:[:,;\\-–—]|que\\b|qu[\'’]|de lui dire)?\\s*';
+  const SEND_USER = new RegExp(`^(?:(?:ok|hey|salut)\\s+gm[\\s,]+)?(?:(?:peux|peut|pourrais)[- ]tu\\s+|tu peux\\s+)?${SEND_VERB}\\s+(?:un\\s+(?:message|mp|texto|petit mot)\\s+)?(?:à|a|au|pour)\\s+${HANDLE}${SEP}(.+)$`, 'iu');
+  const SEND_CHAN = new RegExp(`^(?:(?:ok|hey|salut)\\s+gm[\\s,]+)?${SEND_VERB}\\s+(?:un\\s+message\\s+)?(?:dans|sur)\\s+(?:le\\s+salon\\s+)?(?:#|diese\\s+)([\\p{L}\\p{N}_\\-]{1,60})${SEP}(.+)$`, 'iu');
+  function parseDiscordSend(raw) {
+    const t = String(raw).trim();
+    let m = SEND_USER.exec(t);
+    if (m) return { a: 'discord.send', to: '@' + m[1], text: m[2] };
+    m = SEND_CHAN.exec(t);
+    if (m) return { a: 'discord.send', to: '#' + m[1], text: m[2] };
+    return null;
+  }
+  /** « écris à marie … » sans @ : on ne devine JAMAIS un destinataire, on explique comment faire. */
+  function sendWithoutHandle(raw) {
+    const t = String(raw).trim();
+    return new RegExp(`^(?:(?:ok|hey|salut)\\s+gm[\\s,]+)?(?:(?:peux|peut|pourrais)[- ]tu\\s+|tu peux\\s+)?${SEND_VERB}\\s+(?:un\\s+(?:message|mp|texto)\\s+)?(?:à|a|au|pour)\\s+(?!@|arobase|arobaz)\\S+`, 'iu').test(t)
+      && !/^(?:dis|dire|dit)\s+(?:à|a)\s+(?:gm|jarvis)\b/i.test(t);
+  }
+
   function parseOne(n) {
     if (!n) return null;
+    // --- Discord : résumé / appels manqués (la phrase doit parler de discord ou de messages/appels « manqués »)
+    if (/\bappels? (?:manques?|rates?)\b/.test(n) || (/\bdiscord\b/.test(n) && /\bappels?\b/.test(n))) return { a: 'discord.calls' };
+    if (!/^(?:lance|ouvre|ouvrir|demarre|open|launch|start)\b/.test(n)
+      && ((/\bdiscord\b/.test(n) && /\b(?:resume|recap|bilan|messages?|notifications?|mentions?|nouveau|nouveaux|neuf|non lus?)\b/.test(n))
+        || /\bmessages? (?:manques?|non lus?)\b/.test(n))) return { a: 'discord.recap' };
     // --- alimentation
     {
       const dl = '(?: dans \\d.*)?';
@@ -198,6 +236,8 @@
   function parseText(input) {
     const raw = String(input == null ? '' : input);
     if (raw.length > 400) return null;
+    const ds = parseDiscordSend(raw);          // un message à envoyer est pris tel quel (casse, accents, « et » inclus), jamais découpé
+    if (ds) { const v = validateAction(ds); return v ? { actions: [v] } : null; }
     let n = stripFillers(normalize(raw));
     if (!n) return null;
     const parts = n.split(/\s+(?:et|puis|ensuite|and then|then|and)\s+/).map((p) => stripFillers(p)).filter(Boolean);
@@ -233,5 +273,5 @@
     return null;
   }
 
-  return { ACTIONS, validateAction, isDangerous, describe, parseText, normalize, sanitizeCustomCommands, matchCustom, MAX_TEXT };
+  return { ACTIONS, validateAction, isDangerous, describe, parseText, normalize, sanitizeCustomCommands, matchCustom, sendWithoutHandle, MAX_TEXT, MAX_MSG };
 });
