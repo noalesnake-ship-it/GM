@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co https://*.firebasedatabase.app https://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b0f24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GM">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>GM Télécommande</title>
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="who"><b id="pcname">GM</b><span id="pill" class="pill off">…</span></div>
+    <button id="menu" class="icon" aria-label="Réglages">⋯</button>
+  </header>
+
+  <section id="pair" hidden>
+    <h1>Associer ce téléphone</h1>
+    <p>Sur ton PC, ouvre <b>GM → Paramètres → Téléphone</b>, crée l'appairage et scanne le QR code avec l'appareil photo de ce téléphone.</p>
+    <p class="small">Tu peux aussi coller le lien affiché ici :</p>
+    <input id="paste" placeholder="Lien d'appairage" autocomplete="off" autocapitalize="off">
+    <button id="pastego" class="big primary">Associer</button>
+    <p id="pairerr" class="err" hidden></p>
+  </section>
+
+  <section id="remote" hidden>
+    <div id="offline" class="banner" hidden>
+      <span id="offtext">Le PC ne répond pas.</span>
+      <button id="wakebtn" class="primary">Allumer le PC</button>
+    </div>
+
+    <div id="log" aria-live="polite"></div>
+
+    <div id="undo" class="banner warn" hidden><span id="undotext"></span><button id="undobtn">Annuler</button></div>
+
+    <div class="grid">
+      <button data-a="power.shutdown" class="tile danger"><i>⏻</i>Éteindre</button>
+      <button data-a="power.sleep" class="tile danger"><i>☾</i>Veille</button>
+      <button data-a="power.lock" class="tile"><i>🔒</i>Verrouiller</button>
+      <button data-a="wake" class="tile"><i>⚡</i>Allumer</button>
+      <button data-a="media.prev" class="tile"><i>⏮</i>Précédent</button>
+      <button data-a="media.playpause" class="tile accent"><i>⏯</i>Lecture / pause</button>
+      <button data-a="media.next" class="tile"><i>⏭</i>Suivant</button>
+      <button data-a="volume.mute" class="tile"><i>🔇</i>Muet</button>
+      <button data-a="volume.down" class="tile"><i>−</i>Volume</button>
+      <button data-a="volume.up" class="tile"><i>+</i>Volume</button>
+    </div>
+    <div class="vol"><span>Volume</span><input id="volume" type="range" min="0" max="100" step="5" value="30"><output id="volout">30 %</output></div>
+  </section>
+
+  <footer id="bar" hidden>
+    <button id="mic" class="mic" aria-label="Parler"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <input id="say" placeholder="Dis ou écris : « baisse le volume »…" autocomplete="off" enterkeyhint="send">
+    <button id="send" class="primary">Envoyer</button>
+  </footer>
+
+  <div id="sheet" class="sheet" hidden></div>
+</main>
+<script src="lib/assistant.js"></script>
+<script src="lib/proto.js"></script>
+<script src="lib/sbstore.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

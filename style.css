@@ -1,0 +1,43 @@
+:root{--bg:#0b0f24;--panel:rgba(255,255,255,.07);--line:rgba(255,255,255,.13);--txt:#eef2ff;--mut:#9aa6cf;--acc:#5b86ff;--acc2:#c35bff;--ok:#38d39f;--bad:#ff6b81;--warn:#ffb454}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(900px 500px at 10% -10%,#2a1a6e55,transparent),radial-gradient(800px 500px at 110% 10%,#0e4a8a55,transparent),var(--bg)}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px calc(86px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 2px}
+.who{display:flex;align-items:center;gap:10px;font-size:20px}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600}
+.pill.on{background:#38d39f26;color:var(--ok)}.pill.off{background:#ff6b8126;color:var(--bad)}.pill.mid{background:#ffb45426;color:var(--warn)}
+button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 14px;cursor:pointer}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;font-weight:600}
+button.icon{width:42px;height:42px;padding:0;font-size:22px}
+button.big{width:100%;padding:14px;font-size:17px;margin-top:10px}
+input{font:inherit;color:inherit;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;outline:none}
+input:focus{border-color:var(--acc)}
+h1{font-size:22px;margin:18px 0 6px}
+.small{font-size:13px;color:var(--mut)}.err{color:var(--bad)}
+.banner{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#ff6b8118;border:1px solid #ff6b8144;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.banner.warn{background:#ffb45418;border-color:#ffb45455}
+#log{min-height:96px;max-height:30vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0 10px}
+.m{max-width:88%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+.m.me{align-self:flex-end;background:linear-gradient(135deg,var(--acc),#6a4bff);border-bottom-right-radius:5px}
+.m.gm{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}
+.m.gm.bad{border-color:#ff6b8166;color:#ffc4cc}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;font-size:13px;padding:8px}
+.tile i{font-style:normal;font-size:26px;line-height:1}
+.tile.accent{background:linear-gradient(135deg,#3f6cf055,#8a3fe055);border-color:#7d8cff88}
+.tile.danger{border-color:#ff6b8155}
+.vol{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.vol input{padding:0;border:0;background:none;accent-color:var(--acc)}
+.vol output{min-width:48px;text-align:right;color:var(--mut)}
+footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:linear-gradient(transparent,var(--bg) 30%)}
+.mic{width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--acc),var(--acc2));border:0}
+.mic.live{animation:pulse 1s infinite;background:var(--bad)}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #ff6b8122}}
+.sheet{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet>div{width:100%;max-width:560px;background:#141a3a;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 6px;font-size:19px}.sheet p{margin:0 0 14px;color:var(--mut)}
+.sheet .row{display:flex;gap:10px}.sheet .row button{flex:1;padding:13px}
+.sheet button.danger{background:#ff6b81;border:0;color:#2a0510;font-weight:700}
