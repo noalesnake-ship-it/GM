@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "contentVersion": 3,
+  "notes": "Ajout de Notion, d'un fond « Océan », d'un thème rose et de commandes vocales personnalisées.",
+  "items": [
+    {
+      "id": "app-notion",
+      "name": "Notion",
+      "type": "app",
+      "cat": "apps",
+      "kind": "url",
+      "target": "https://www.notion.so",
+      "color": "#2b2b2b"
+    },
+    {
+      "id": "app-ecaps",
+      "name": "ECAPS",
+      "type": "app",
+      "cat": "apps",
+      "kind": "url",
+      "target": "https://www.ecaps.fr",
+      "color": "#0b5cab"
+    }
+  ],
+  "wallpapers": [
+    {
+      "id": "ocean",
+      "name": "Océan",
+      "angle": 180,
+      "stops": [
+        "#021b3a",
+        "#0a5f8f",
+        "#12a6c4"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "rose",
+      "name": "Rose",
+      "accent": "#ff6fb1"
+    }
+  ],
+  "layouts": [],
+  "removeIds": [],
+  "minAppVersion": "1.1.0",
+  "commands": [
+    {
+      "id": "mode-soiree",
+      "phrases": [
+        "mode soirée",
+        "ambiance soirée"
+      ],
+      "actions": [
+        {
+          "a": "volume.set",
+          "value": 25
+        },
+        {
+          "a": "gm.waves",
+          "value": "on"
+        }
+      ]
+    },
+    {
+      "id": "gaming",
+      "phrases": [
+        "mode jeu",
+        "on joue"
+      ],
+      "actions": [
+        {
+          "a": "launch",
+          "name": "Steam"
+        },
+        {
+          "a": "volume.set",
+          "value": 60
+        }
+      ]
+    }
+  ]
+}

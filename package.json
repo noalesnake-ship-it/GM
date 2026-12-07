@@ -1,0 +1,75 @@
+{
+  "name": "gm",
+  "productName": "GM",
+  "version": "1.1.0",
+  "description": "GM - lanceur de bureau : jeux, musique, vidéo, applis, vagues audio",
+  "main": "main.js",
+  "author": "Pierre Texandier",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "resedit": "^3.1.1"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "qrcode": "^1.5.4"
+  },
+  "build": {
+    "appId": "fr.ecaps.gm",
+    "productName": "GM",
+    "copyright": "© Pierre Texandier",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "afterPack": "tools/after-pack.js",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GM",
+      "uninstallDisplayName": "GM",
+      "guid": "ed53a553-f0aa-4cfa-ab91-027d9ee8946a",
+      "include": "build/installer.nsh",
+      "artifactName": "GM-Setup-${version}.exe"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/OWNER/REPO/releases/latest/download"
+      }
+    ]
+  }
+}
