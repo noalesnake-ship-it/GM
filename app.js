@@ -246,6 +246,12 @@
     log('gm', 'Prêt. Dis ou écris une commande : « baisse le volume », « mets pause », « éteins le PC »…');
     registerSw();
   }
-  start();
+  try {
+    const missing = [['GMProto', P], ['GMAssistant', A], ['GMStore', SB]].filter((x) => !x[1]).map((x) => x[0]);
+    if (missing.length) throw new Error('fichiers manquants sur GitHub (' + missing.join(', ') + ') : envoie tous les fichiers du dossier phone, à la racine du dépôt');
+    start();
+  } catch (e) {
+    const f = $('#fatal'); f.hidden = false; f.textContent = 'Erreur de chargement : ' + (e && e.message ? e.message : e);
+  }
   window.__gmPhone = { handleText, send, get pair() { return pair; }, get tree() { return tree; } };
 })();

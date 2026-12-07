@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GM">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 <title>GM Télécommande</title>
 </head>
@@ -20,6 +20,8 @@
     <div class="who"><b id="pcname">GM</b><span id="pill" class="pill off">…</span></div>
     <button id="menu" class="icon" aria-label="Réglages">⋯</button>
   </header>
+
+  <p id="fatal" class="err" hidden></p>
 
   <section id="pair" hidden>
     <h1>Associer ce téléphone</h1>
@@ -63,9 +65,9 @@
 
   <div id="sheet" class="sheet" hidden></div>
 </main>
-<script src="lib/assistant.js"></script>
-<script src="lib/proto.js"></script>
-<script src="lib/sbstore.js"></script>
+<script src="assistant.js"></script>
+<script src="proto.js"></script>
+<script src="sbstore.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

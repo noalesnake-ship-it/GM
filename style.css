@@ -16,6 +16,7 @@ button.big{width:100%;padding:14px;font-size:17px;margin-top:10px}
 input{font:inherit;color:inherit;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;outline:none}
 input:focus{border-color:var(--acc)}
 h1{font-size:22px;margin:18px 0 6px}
+#fatal{padding:16px;word-break:break-word}
 .small{font-size:13px;color:var(--mut)}.err{color:var(--bad)}
 .banner{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#ff6b8118;border:1px solid #ff6b8144;border-radius:16px;padding:12px 14px;margin-bottom:12px}
 .banner.warn{background:#ffb45418;border-color:#ffb45455}
